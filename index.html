@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ponpes Prukun - Anggota Grup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+    body { font-family: 'Poppins', sans-serif; }
+
+    .glass {
+      background: rgba(17, 24, 39, 0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .member-card {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-gray-200 bg-gradient-to-br from-[#0f172a] to-[#1e293b]">
+
+  <!-- Konten Utama -->
+  <main class="p-6 max-w-3xl mx-auto w-full space-y-6">
+
+    <!-- Header -->
+    <div class="glass rounded-2xl p-6 text-center shadow-lg">
+      <h1 class="text-3xl font-bold gradient-text mb-2">
+        <i class="fas fa-mosque mr-2"></i>Ponpes Prukun
+      </h1>
+      <p class="text-sm text-gray-300">Grup Santri Qur'ani • Jatim, Indonesia</p>
+    </div>
+
+    <!-- Form Tambah Anggota -->
+    <div class="glass rounded-2xl p-6 shadow-lg">
+      <h2 class="text-sky-400 font-semibold mb-3"><i class="fas fa-user-plus mr-2"></i>Tambah Anggota</h2>
+      <form id="formAnggota" class="flex flex-col sm:flex-row gap-3">
+        <input
+          id="inputNama"
+          type="text"
+          placeholder="Ketik nama anggota..."
+          required
+          class="flex-1 rounded-lg bg-gray-900/50 border border-gray-700 text-gray-200 placeholder-gray-400 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400"
+        />
+        <button
+          type="submit"
+          class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-5 py-2 rounded-lg transition"
+        >
+          <i class="fas fa-plus mr-2"></i>Tambah
+        </button>
+      </form>
+    </div>
+
+    <!-- Daftar Anggota -->
+    <div class="glass rounded-2xl p-6 shadow-lg">
+      <h2 class="text-sky-400 font-semibold mb-4"><i class="fas fa-users mr-2"></i>Daftar Anggota Grup</h2>
+      <ul id="daftarAnggota" class="space-y-2 max-h-80 overflow-auto pr-2">
+        <!-- Item akan muncul di sini -->
+      </ul>
+      <p id="kosong" class="text-gray-400 text-sm mt-2">Belum ada anggota. Yuk tambahkan!</p>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="text-center">
+      <a
+        href="https://chat.whatsapp.com/Kous3uiP8ryGyqGEZmQ1vH?mode=ems_copy_t"
+        target="_blank"
+        class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-semibold px-6 py-3 rounded-full shadow-lg transition"
+      >
+        <i class="fab fa-whatsapp text-xl"></i>Bergabung di WhatsApp
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-500 text-xs py-4">
+    © Ponpes Prukun - 2025
+  </footer>
+
+  <!-- Audio autoplay (TIDAK DIUBAH) -->
+  <audio id="bg-audio" autoplay loop>
+    <source src="https://files.catbox.moe/f24r1s.MP3" type="audio/mpeg" />
+    Browser Anda tidak mendukung audio.
+  </audio>
+
+  <script>
+    // Script audio (TIDAK DIUBAH)
+    const audio = document.getElementById('bg-audio');
+    audio.volume = 1.0;
+    function tryPlayAudio() {
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => setTimeout(tryPlayAudio, 1000));
+      }
+    }
+    window.addEventListener('load', tryPlayAudio);
+
+    // Fitur tambah anggota
+    const form = document.getElementById('formAnggota');
+    const input = document.getElementById('inputNama');
+    const daftar = document.getElementById('daftarAnggota');
+    const kosong = document.getElementById('kosong');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const nama = input.value.trim();
+      if (!nama) return;
+
+      const li = document.createElement('li');
+      li.className = 'member-card flex items-center justify-between bg-gray-900/40 rounded-lg px-4 py-2 border border-gray-700';
+      li.innerHTML = `
+        <span class="flex items-center gap-3">
+          <i class="fas fa-user-circle text-sky-400 text-xl"></i>
+          <span>${nama}</span>
+        </span>
+        <button onclick="this.parentElement.remove(); cekKosong()" class="text-red-400 hover:text-red-300">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      `;
+      daftar.appendChild(li);
+      input.value = '';
+      cekKosong();
+    });
+
+    function cekKosong() {
+      kosong.style.display = daftar.children.length ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
